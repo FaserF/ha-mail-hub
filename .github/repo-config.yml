@@ -1,10 +1,17 @@
+# Repository Configuration
 type: ha-integration
 profile: full
 readme:
   managed: true
   title: Mail Hub
-  tagline: Unified unread inbox PWA, multi-provider mail hub (Gmail, Yahoo, GMX, OK.de, Exchange Online), mailbox keepalive, and native MCP server for Home Assistant.
+  tagline: Unified unread inbox PWA, multi-provider mail hub (Gmail, Yahoo, GMX, OK.de,
+    Exchange Online), mailbox keepalive, and native MCP server for Home Assistant.
   quick_links: true
+  owner: FaserF
+  repo_name: ha-mail-hub
+  has_releases: false
+  banner:
+    mode: github
 pages:
   enabled: true
 frontend:
@@ -16,3 +23,4 @@ renovate:
   enabled: true
 ha_integration:
   domain: mail_hub
+releases: {}
