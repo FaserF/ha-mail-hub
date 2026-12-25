@@ -1,0 +1,19 @@
+type: ha-integration
+profile: full
+readme:
+  managed: true
+  title: GMX Mail Keepalive
+  tagline: Keep GMX Mailboxes and GMX FreePhone active via the official Android app
+    over ADB.
+  quick_links: true
+pages:
+  enabled: true
+frontend:
+  enabled: false
+  mode: ha-panel
+issue_templates:
+  enabled: true
+renovate:
+  enabled: true
+ha_integration:
+  domain: gmx_keepalive

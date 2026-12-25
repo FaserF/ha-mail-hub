@@ -1,0 +1,24 @@
+{
+  "domain": "gmx_keepalive",
+  "name": "GMX Mail Keepalive",
+  "after_dependencies": [
+    "ha_sentinel"
+  ],
+  "categories": [
+    "utility"
+  ],
+  "codeowners": [
+    "@FaserF"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "local_polling"
+  ],
+  "dependencies": [],
+  "documentation": "https://github.com/FaserF/ha-gmx-keepalive",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/FaserF/ha-gmx-keepalive/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

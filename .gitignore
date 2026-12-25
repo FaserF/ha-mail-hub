@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.zip
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Unit test / coverage / type-check caches
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Secrets & local keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*adbkey*
+secrets/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
