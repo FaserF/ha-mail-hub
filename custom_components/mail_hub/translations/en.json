@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose mail provider",
+        "description": "Add a Gmail, Yahoo, GMX, OK.de, Exchange Online, or custom IMAP account to Mail Hub.",
+        "data": {
+          "provider": "Mail provider"
+        }
+      },
+      "imap": {
+        "title": "Configure IMAP account",
+        "description": "Enter your email address and app password (for Gmail/Yahoo/GMX/OK.de). GMX accounts can optionally include an Android ADB host for FreePhone 10-day/month app keepalive.",
+        "data": {
+          "account_label": "Account label",
+          "username": "Email address / username",
+          "password": "Password / App password",
+          "imap_host": "IMAP server",
+          "imap_port": "IMAP port",
+          "smtp_host": "SMTP server (optional)",
+          "smtp_port": "SMTP port",
+          "folder": "Inbox folder",
+          "scan_interval_minutes": "Update interval (minutes)",
+          "keepalive_enabled": "Enable mailbox keepalive",
+          "keepalive_adb_host": "GMX Android ADB host (optional)",
+          "keepalive_adb_port": "ADB port",
+          "keepalive_package_name": "GMX Android package name",
+          "keepalive_adb_key_path": "ADB RSA key path (optional)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure mail account",
+        "description": "Update server, credentials, or keepalive settings.",
+        "data": {
+          "account_label": "Account label",
+          "username": "Email address / username",
+          "password": "Password / App password",
+          "imap_host": "IMAP server",
+          "imap_port": "IMAP port",
+          "smtp_host": "SMTP server (optional)",
+          "smtp_port": "SMTP port",
+          "folder": "Inbox folder",
+          "scan_interval_minutes": "Update interval (minutes)",
+          "keepalive_enabled": "Enable mailbox keepalive",
+          "keepalive_adb_host": "GMX Android ADB host (optional)",
+          "keepalive_adb_port": "ADB port",
+          "keepalive_package_name": "GMX Android package name",
+          "keepalive_adb_key_path": "ADB RSA key path (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the mail server.",
+      "invalid_auth": "Invalid email address or password (check App Password / IMAP access).",
+      "invalid_email": "Please enter a valid email address.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This mail account is already configured.",
+      "missing_credentials": "Please configure OAuth2 Application Credentials first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mail Hub Account & MCP Options",
+        "data": {
+          "scan_interval_minutes": "Update interval (minutes)",
+          "max_unread": "Max cached unread messages",
+          "folder": "Inbox folder",
+          "night_pause": "Pause polling overnight (23:00-06:00)",
+          "keepalive_enabled": "Enable mailbox keepalive",
+          "keepalive_interval_days": "Keepalive interval (days)",
+          "keepalive_monthly_target_days": "Monthly active day target (0 = disabled)",
+          "keepalive_mail_enabled": "Send periodic keepalive emails",
+          "keepalive_target_email": "Keepalive target email",
+          "keepalive_mail_interval_days": "Keepalive mail interval (days)",
+          "keepalive_subject_prefix": "Keepalive subject prefix",
+          "keepalive_body_template": "Custom keepalive template ({date}, {time}, {token})",
+          "mcp_enabled": "Enable Mail Hub MCP Server (/api/mail_hub/mcp)",
+          "mcp_api_token": "MCP API Token (auto-generated if empty)",
+          "mcp_read_only": "MCP Read-Only Mode"
+        }
+      }
+    },
+    "error": {
+      "invalid_email": "Please enter a valid target email address."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread_count": {
+        "name": "Unread emails"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "last_keepalive": {
+        "name": "Last keepalive"
+      }
+    },
+    "binary_sensor": {
+      "auth_required": {
+        "name": "Authentication required"
+      }
+    },
+    "button": {
+      "sync_now": {
+        "name": "Sync now"
+      },
+      "run_keepalive": {
+        "name": "Run keepalive"
+      }
+    }
+  },
+  "issues": {
+    "auth_required": {
+      "title": "Authentication required for {account}",
+      "description": "Mail Hub could not authenticate against {target}. Please verify your app password, OAuth2 token, or GMX Android app login."
+    },
+    "app_not_installed": {
+      "title": "GMX Mail app missing for {account}",
+      "description": "The GMX Mail package could not be found on {target}. Please install the official GMX Mail app."
+    }
+  }
+}

@@ -1,0 +1,133 @@
+list_unread:
+  name: List unread messages
+  description: Return cached unread email summaries across all configured Mail Hub accounts.
+  fields:
+    account_id:
+      name: Account ID
+      selector:
+        text:
+    search:
+      name: Search query
+      selector:
+        text:
+    preset:
+      name: Filter preset
+      selector:
+        select:
+          options: [invoices, orders, receipts, subscriptions]
+    limit:
+      name: Limit
+      selector:
+        number:
+          min: 1
+          max: 200
+
+get_message:
+  name: Get message detail
+  description: Load full email body (plain text and sanitized HTML) for an account_id and uid.
+  fields:
+    account_id:
+      required: true
+      selector:
+        text:
+    uid:
+      required: true
+      selector:
+        text:
+
+mark_read:
+  name: Mark message read/unread
+  description: Update the read state of a message.
+  fields:
+    account_id:
+      required: true
+      selector:
+        text:
+    uid:
+      required: true
+      selector:
+        text:
+    is_read:
+      selector:
+        boolean:
+
+delete_message:
+  name: Delete message
+  description: Delete or move a message to trash.
+  fields:
+    account_id:
+      required: true
+      selector:
+        text:
+    uid:
+      required: true
+      selector:
+        text:
+
+search_messages:
+  name: Search messages
+  description: Live-search messages across all Mail Hub accounts (supports invoices, orders, receipts, subscriptions presets).
+  fields:
+    account_id:
+      selector:
+        text:
+    query:
+      selector:
+        text:
+    preset:
+      selector:
+        select:
+          options: [invoices, orders, receipts, subscriptions]
+    since_days:
+      selector:
+        number:
+          min: 1
+          max: 365
+    limit:
+      selector:
+        number:
+          min: 1
+          max: 200
+
+sync_now:
+  name: Sync now
+  description: Trigger an immediate unread inbox sync for all accounts or one account_id.
+  fields:
+    account_id:
+      selector:
+        text:
+
+run_keepalive:
+  name: Run keepalive
+  description: Execute keepalive activity (GMX Android ADB app or OK.de IMAP) for one account_id.
+  fields:
+    account_id:
+      required: true
+      selector:
+        text:
+    send_mail:
+      selector:
+        boolean:
+
+send_mail:
+  name: Send mail
+  description: Send a short plain-text email through a configured Mail Hub account.
+  fields:
+    account_id:
+      required: true
+      selector:
+        text:
+    target_email:
+      required: true
+      selector:
+        text:
+          type: email
+    subject:
+      required: true
+      selector:
+        text:
+    body:
+      required: true
+      selector:
+        text:
+          multiline: true

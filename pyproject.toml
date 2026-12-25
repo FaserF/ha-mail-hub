@@ -1,9 +1,10 @@
 [project]
-name = "ha-gmx-keepalive"
-version = "0.1.0"
+name = "ha-mail-hub"
+version = "0.2.0"
 requires-python = ">=3.13"
 dependencies = [
     "adb-shell>=0.4.4",
+    "bleach>=6.1.0",
 ]
 
 [tool.ruff]

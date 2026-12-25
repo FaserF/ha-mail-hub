@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "E-Mail-Anbieter wählen",
+        "description": "Füge ein Gmail-, Yahoo-, GMX-, OK.de-, Exchange-Online- oder eigenes IMAP-Konto zum Mail Hub hinzu.",
+        "data": {
+          "provider": "E-Mail-Anbieter"
+        }
+      },
+      "imap": {
+        "title": "IMAP-Konto einrichten",
+        "description": "Gib E-Mail-Adresse und App-Passwort ein (für Gmail/Yahoo/GMX/OK.de). Für GMX kann optional ein Android-ADB-Host für den FreePhone-10-Tage-App-Keepalive angegeben werden.",
+        "data": {
+          "account_label": "Kontobezeichnung",
+          "username": "E-Mail-Adresse / Benutzername",
+          "password": "Passwort / App-Passwort",
+          "imap_host": "IMAP-Server",
+          "imap_port": "IMAP-Port",
+          "smtp_host": "SMTP-Server (optional)",
+          "smtp_port": "SMTP-Port",
+          "folder": "Posteingangs-Ordner",
+          "scan_interval_minutes": "Aktualisierungsintervall (Minuten)",
+          "keepalive_enabled": "Postfach-Keepalive aktivieren",
+          "keepalive_adb_host": "GMX Android ADB-Host (optional)",
+          "keepalive_adb_port": "ADB-Port",
+          "keepalive_package_name": "GMX Android-Paketname",
+          "keepalive_adb_key_path": "ADB-RSA-Schlüsselpfad (optional)"
+        }
+      },
+      "reconfigure": {
+        "title": "E-Mail-Konto neu konfigurieren",
+        "description": "Server, Zugangsdaten oder Keepalive-Einstellungen aktualisieren.",
+        "data": {
+          "account_label": "Kontobezeichnung",
+          "username": "E-Mail-Adresse / Benutzername",
+          "password": "Passwort / App-Passwort",
+          "imap_host": "IMAP-Server",
+          "imap_port": "IMAP-Port",
+          "smtp_host": "SMTP-Server (optional)",
+          "smtp_port": "SMTP-Port",
+          "folder": "Posteingangs-Ordner",
+          "scan_interval_minutes": "Aktualisierungsintervall (Minuten)",
+          "keepalive_enabled": "Postfach-Keepalive aktivieren",
+          "keepalive_adb_host": "GMX Android ADB-Host (optional)",
+          "keepalive_adb_port": "ADB-Port",
+          "keepalive_package_name": "GMX Android-Paketname",
+          "keepalive_adb_key_path": "ADB-RSA-Schlüsselpfad (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Mailserver fehlgeschlagen.",
+      "invalid_auth": "Ungültige E-Mail-Adresse oder Passwort (App-Passwort / IMAP-Freigabe prüfen).",
+      "invalid_email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieses E-Mail-Konto ist bereits konfiguriert.",
+      "missing_credentials": "Bitte richte zuerst die OAuth2 Application Credentials ein."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mail Hub Konto- & MCP-Optionen",
+        "data": {
+          "scan_interval_minutes": "Aktualisierungsintervall (Minuten)",
+          "max_unread": "Max. gecachte ungelesene E-Mails",
+          "folder": "Posteingangs-Ordner",
+          "night_pause": "Abruf nachts pausieren (23:00-06:00)",
+          "keepalive_enabled": "Postfach-Keepalive aktivieren",
+          "keepalive_interval_days": "Keepalive-Intervall (Tage)",
+          "keepalive_monthly_target_days": "Monatliches Ziel aktiver Tage (0 = aus)",
+          "keepalive_mail_enabled": "Regelmäßige Keepalive-E-Mails senden",
+          "keepalive_target_email": "Keepalive-Zieladresse",
+          "keepalive_mail_interval_days": "Keepalive-E-Mail-Intervall (Tage)",
+          "keepalive_subject_prefix": "Keepalive-Betreff-Präfix",
+          "keepalive_body_template": "Eigene Keepalive-Vorlage ({date}, {time}, {token})",
+          "mcp_enabled": "Mail Hub MCP-Server aktivieren (/api/mail_hub/mcp)",
+          "mcp_api_token": "MCP-API-Token (wird leer automatisch erzeugt)",
+          "mcp_read_only": "MCP-Schreibschutz (Read-Only)"
+        }
+      }
+    },
+    "error": {
+      "invalid_email": "Bitte gib eine gültige Ziel-E-Mail-Adresse ein."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread_count": {
+        "name": "Ungelesene E-Mails"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "last_keepalive": {
+        "name": "Letzter Keepalive"
+      }
+    },
+    "binary_sensor": {
+      "auth_required": {
+        "name": "Anmeldung erforderlich"
+      }
+    },
+    "button": {
+      "sync_now": {
+        "name": "Jetzt synchronisieren"
+      },
+      "run_keepalive": {
+        "name": "Keepalive ausführen"
+      }
+    }
+  },
+  "issues": {
+    "auth_required": {
+      "title": "Anmeldung erforderlich für {account}",
+      "description": "Mail Hub konnte sich nicht bei {target} anmelden. Bitte prüfe App-Passwort, OAuth2-Token oder GMX-App-Login."
+    },
+    "app_not_installed": {
+      "title": "GMX Mail App fehlt für {account}",
+      "description": "Das GMX-Mail-Paket wurde auf {target} nicht gefunden. Bitte installiere die offizielle GMX Mail App."
+    }
+  }
+}

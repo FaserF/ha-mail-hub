@@ -2,9 +2,8 @@ type: ha-integration
 profile: full
 readme:
   managed: true
-  title: GMX Mail Keepalive
-  tagline: Keep GMX Mailboxes and GMX FreePhone active via the official Android app
-    over ADB.
+  title: Mail Hub
+  tagline: Unified unread inbox PWA, multi-provider mail hub (Gmail, Yahoo, GMX, OK.de, Exchange Online), mailbox keepalive, and native MCP server for Home Assistant.
   quick_links: true
 pages:
   enabled: true
@@ -16,4 +15,4 @@ issue_templates:
 renovate:
   enabled: true
 ha_integration:
-  domain: gmx_keepalive
+  domain: mail_hub

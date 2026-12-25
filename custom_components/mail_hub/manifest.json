@@ -1,0 +1,32 @@
+{
+  "domain": "mail_hub",
+  "name": "Mail Hub",
+  "after_dependencies": [
+    "ha_sentinel"
+  ],
+  "categories": [
+    "computers_network"
+  ],
+  "codeowners": [
+    "@FaserF"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud",
+    "local_polling"
+  ],
+  "dependencies": [
+    "application_credentials",
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://faserf.github.io/ha-mail-hub/",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/FaserF/ha-mail-hub/issues",
+  "requirements": [
+    "adb-shell>=0.4.4",
+    "bleach>=6.1.0"
+  ],
+  "version": "0.2.0"
+}

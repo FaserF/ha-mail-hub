@@ -1,11 +1,20 @@
-"""Shared pytest fixtures for ha-gmx-keepalive tests."""
+"""Shared pytest fixtures for ha-mail-hub tests."""
 
 from __future__ import annotations
 
+import sys
+import types
 from collections.abc import Generator
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+
+# Provide minimal hass_frontend stub when running in headless test environments.
+if "hass_frontend" not in sys.modules:
+    stub = types.ModuleType("hass_frontend")
+    stub.where = lambda: Path(__file__).resolve().parent  # type: ignore[attr-defined]
+    sys.modules["hass_frontend"] = stub
 
 
 @pytest.fixture(autouse=True)

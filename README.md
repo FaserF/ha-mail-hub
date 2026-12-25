@@ -1,70 +1,100 @@
-# ha-gmx-keepalive
+# ha-mail-hub
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-gmx-keepalive/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-gmx-keepalive/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/FaserF/ha-gmx-keepalive.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-gmx-keepalive&category=integration)
+[![CI](https://github.com/FaserF/ha-mail-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-mail-hub/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/FaserF/ha-mail-hub.svg?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-mail-hub&category=integration)
 <!-- ha-marketplace:exclude-end -->
 
-Pure-Python Home Assistant integration that connects to an ADB-enabled Android device or container (`adb-shell`) to drive the official **GMX Mail App** (`de.gmx.mobile.android.mail`).
+Unified **Mail Hub**, **Unread Inbox PWA**, **Mailbox Keepalive** (GMX Android App via ADB + OK.de IMAP/SMTP), **Invoice/Order Search Service**, and opt-in **Native Streamable HTTP MCP Server** (`/api/mail_hub/mcp`) for Home Assistant (`2026.12.0+`).
 
-This helps satisfy both:
+## Supported Providers
 
-1. **GMX FreePhone 10-day/month app usage requirement** by periodically opening the official app and performing a pull-to-refresh inbox sync.
-2. **6-month mailbox inactivity protection** by optionally sending short, locally generated random keepalive emails to a configurable recipient address via Android `SENDTO`/`mailto:` intents.
+| Provider ID | Auth Mode | Defaults | Keepalive |
+| :--- | :--- | :--- | :--- |
+| `gmail_imap` | App Password / IMAP | `imap.gmail.com:993` / `smtp.gmail.com:587` | Optional |
+| `gmail_oauth` | Google OAuth2 (`application_credentials`) | Gmail REST API v1 | Optional |
+| `yahoo_imap` | App Password / IMAP | `imap.mail.yahoo.com:993` / `smtp.mail.yahoo.com:587` | Optional |
+| `gmx` | App Password / IMAP (+ optional Android ADB) | `imap.gmx.net:993` / `mail.gmx.net:587` | 2d app sync / 30d mail / 12 days/mo |
+| `ok_de` | Password / IMAP + SMTP | `imap.ok.de:993` / `smtp.ok.de:587` | 60d IMAP / 90d mail (12-mo limit) |
+| `exchange_graph` | Microsoft OAuth2 (`application_credentials`) | Graph API v1.0 (`Mail.ReadWrite`) | Optional |
+| `custom_imap` | IMAP / SMTP | User-configured | Optional |
 
-No IMAP, SMTP, Playwright, or extra Docker sidecars are required.
+## Setup Guides
 
-## Prerequisites
+### Gmail (App Password)
+1. Enable 2-Step Verification on your Google Account.
+2. Create an App Password under Google Account -> Security -> App passwords.
+3. Add **Mail Hub** -> **Gmail (App Password / IMAP)** with your Gmail address and 16-character App Password.
 
-- Home Assistant `2026.12.0+`
-- An Android device or container (e.g., `virtual-android`) reachable over TCP/ADB (default port `5555`)
-- The official **GMX Mail App** (`de.gmx.mobile.android.mail`) installed and **logged in once manually** (for example via `scrcpy-web` or directly on the device)
+### Gmail (OAuth2 API)
+1. Create an OAuth 2.0 Client ID in Google Cloud Console with the Gmail API enabled.
+2. Register the client under **Settings -> Devices & Services -> Application Credentials** for `mail_hub`.
+3. Add **Mail Hub** -> **Gmail (OAuth2 API)**.
 
-<!-- ha-marketplace:exclude-start -->
-## Installation
+### Yahoo Mail (2+ Accounts)
+1. Generate an App Password in Yahoo Account Security.
+2. Add each Yahoo account separately via **Mail Hub** -> **Yahoo Mail (App Password / IMAP)**.
 
-1. Open **Home Assistant Marketplace** (or **HACS**) and add `https://github.com/FaserF/ha-gmx-keepalive` as a custom integration repository (or copy `custom_components/gmx_keepalive` into your `/config/custom_components/`).
-2. Restart Home Assistant.
-3. Go to **Settings -> Devices & Services -> Add Integration** and select **GMX Mail Keepalive**.
-<!-- ha-marketplace:exclude-end -->
+### GMX Mail (+ Optional FreePhone 10-Day App Keepalive)
+1. Enable IMAP/POP3 access in GMX webmail settings and generate an App Password.
+2. Add **Mail Hub** -> **GMX Mail**.
+3. Optionally enter `keepalive_adb_host` (default port `5555`) pointing to an Android device/container running the official GMX Mail app (`de.gmx.mobile.android.mail`, logged in once manually). Mail Hub opens the app, checks login state via `uiautomator`, refreshes the inbox, and can send short random keepalive emails via `SENDTO`/`mailto:` intents.
 
-## Configuration
+### OK.de Mail (12-Month Inactivity Guard)
+1. Enable IMAP/POP3 access in OK.de webmail settings.
+2. Add **Mail Hub** -> **OK.de Mail**. Defaults check IMAP every **60 days** and optionally send a short keepalive email every **90 days** (well under OK.de's 12-month inactivity termination rule).
 
-| Option | Default | Description |
-| :--- | :--- | :--- |
-| `account_label` | `GMX Mail` | Display name for the integration entry |
-| `adb_host` | required | Hostname or IP of the Android ADB endpoint |
-| `adb_port` | `5555` | TCP ADB port |
-| `adb_key_path` | auto | Optional path to ADB RSA keypair (auto-generated in `.storage/gmx_keepalive_adbkey` when empty) |
-| `package_name` | `de.gmx.mobile.android.mail` | Android package name |
-| `activity_interval_days` | `2` | Days between scheduled app opens & inbox refreshes |
-| `monthly_target_days` | `12` | Target active days per calendar month |
-| `mail_enabled` | `true` | Enable periodic keepalive emails |
-| `target_email` | — | Recipient email address for keepalive emails |
-| `mail_interval_days` | `30` | Days between scheduled keepalive emails |
-| `subject_prefix` | `GMX Keepalive` | Subject prefix for generated emails |
-| `custom_body_template` | empty | Optional message template supporting `{date}`, `{time}`, `{token}` |
-| `night_pause` | `true` | Skip scheduled runs between 23:00 and 06:00 local time |
-| `jitter_minutes` | `60` | Symmetric random jitter applied to scheduled intervals |
+### Exchange Online (Microsoft Developer Tenant)
+1. Register an app in Microsoft Entra ID with delegated permissions `offline_access`, `Mail.ReadWrite`, `Mail.Send`, `User.Read`.
+2. Add the Client ID/Secret in Home Assistant **Application Credentials** for `mail_hub`.
+3. Add **Mail Hub** -> **Exchange Online / Microsoft 365 (Graph OAuth2)**.
 
-## Entities
+## Web-UI & Standalone PWA
 
-- `sensor.*_status` — Current status (`idle`, `ok`, `running`, `login_required`, `adb_error`, `mail_send_failed`)
-- `sensor.*_last_activity` — Timestamp of last app activity (`active_days_this_month`, `monthly_target_days`, `next_scheduled_run`)
-- `sensor.*_last_mail_sent` — Timestamp of last sent keepalive email (`next_mail_run`, `last_subject`)
-- `binary_sensor.*_login_required` — Problem alert when manual login/2FA is required (also creates a Home Assistant repair issue)
-- `button.*_run_now` — Triggers an immediate keepalive run (60-second cooldown)
+- **HA Sidebar Panel:** `/mail-hub` — unified unread inbox across all accounts with account pills, unread badges, keepalive day counters, search, preset chips (`Invoices`, `Orders`, `Receipts`, `Subscriptions`), sandboxed HTML/text reader (`bleach`-sanitized + `<iframe sandbox="">`), Mark Read, Delete, and Sync.
+- **Standalone PWA:** `/mail-hub-pwa/` — installable manifest & service worker.
 
-## Services
+## Native MCP Server (`/api/mail_hub/mcp`)
 
-- `gmx_keepalive.run_activity` — Launch the app, verify login, and refresh the inbox.
-- `gmx_keepalive.send_mail` — Send a short keepalive email (optionally overriding `target_email`, `subject`, and `body`).
+Enable `mcp_enabled` in any Mail Hub account's Options Flow (token auto-generated if empty; optional `mcp_read_only` mode). Exposed MCP tools:
+
+- `mail_hub_list_accounts`
+- `mail_hub_list_unread`
+- `mail_hub_get_message`
+- `mail_hub_search_messages` (`invoices`, `orders`, `receipts`, `subscriptions`)
+- `mail_hub_mark_read` *(write)*
+- `mail_hub_delete_message` *(write)*
+- `mail_hub_sync_now` *(write)*
+- `mail_hub_run_keepalive` *(write)*
+- `mail_hub_send_mail` *(write)*
+
+## Services (Automations & `ha-finance-hub`)
+
+- `mail_hub.list_unread` (`SupportsResponse.ONLY`)
+- `mail_hub.get_message` (`SupportsResponse.ONLY`)
+- `mail_hub.mark_read`
+- `mail_hub.delete_message`
+- `mail_hub.search_messages` (`SupportsResponse.ONLY`) — used by `FaserF/ha-finance-hub` to discover invoices & orders
+- `mail_hub.sync_now`
+- `mail_hub.run_keepalive`
+- `mail_hub.send_mail`
+
+Example automation search call:
+
+```yaml
+action: mail_hub.search_messages
+data:
+  preset: invoices
+  since_days: 30
+  limit: 25
+response_variable: found_invoices
+```
 
 ## Development
 
 ```bash
 ruff check custom_components tests
 ruff format --check custom_components tests
-pytest tests/ -v --cov=custom_components.gmx_keepalive
+pytest tests/ -v --cov=custom_components.mail_hub
 ```
