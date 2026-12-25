@@ -15,10 +15,12 @@
     "local_polling"
   ],
   "dependencies": [],
-  "documentation": "https://github.com/FaserF/ha-gmx-keepalive",
+  "documentation": "https://faserf.github.io/ha-gmx-keepalive/",
   "integration_type": "service",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/FaserF/ha-gmx-keepalive/issues",
-  "requirements": [],
+  "requirements": [
+    "adb-shell>=0.4.4"
+  ],
   "version": "0.1.0"
 }
