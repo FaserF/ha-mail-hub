@@ -1,0 +1,36 @@
+run_activity:
+  name: Run app activity
+  description: Wake the Android device, launch the GMX Mail app, verify login, and refresh the inbox.
+  fields:
+    entry_id:
+      name: Config entry ID
+      description: Optional config entry ID to target a single account.
+      selector:
+        text:
+
+send_mail:
+  name: Send keepalive email
+  description: Send a short random keepalive email via the official GMX Mail app.
+  fields:
+    entry_id:
+      name: Config entry ID
+      description: Optional config entry ID to target a single account.
+      selector:
+        text:
+    target_email:
+      name: Target email
+      description: Optional recipient email overriding the configured default address.
+      selector:
+        text:
+          type: email
+    subject:
+      name: Subject
+      description: Optional subject overriding the generated subject.
+      selector:
+        text:
+    body:
+      name: Body
+      description: Optional body text overriding the generated message.
+      selector:
+        text:
+          multiline: true
