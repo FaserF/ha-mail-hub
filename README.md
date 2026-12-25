@@ -23,29 +23,35 @@ Unified **Mail Hub**, **Unread Inbox PWA**, **Mailbox Keepalive** (GMX Android A
 ## Setup Guides
 
 ### Gmail (App Password)
+
 1. Enable 2-Step Verification on your Google Account.
 2. Create an App Password under Google Account -> Security -> App passwords.
 3. Add **Mail Hub** -> **Gmail (App Password / IMAP)** with your Gmail address and 16-character App Password.
 
 ### Gmail (OAuth2 API)
+
 1. Create an OAuth 2.0 Client ID in Google Cloud Console with the Gmail API enabled.
 2. Register the client under **Settings -> Devices & Services -> Application Credentials** for `mail_hub`.
 3. Add **Mail Hub** -> **Gmail (OAuth2 API)**.
 
 ### Yahoo Mail (2+ Accounts)
+
 1. Generate an App Password in Yahoo Account Security.
 2. Add each Yahoo account separately via **Mail Hub** -> **Yahoo Mail (App Password / IMAP)**.
 
 ### GMX Mail (+ Optional FreePhone 10-Day App Keepalive)
+
 1. Enable IMAP/POP3 access in GMX webmail settings and generate an App Password.
 2. Add **Mail Hub** -> **GMX Mail**.
 3. Optionally enter `keepalive_adb_host` (default port `5555`) pointing to an Android device/container running the official GMX Mail app (`de.gmx.mobile.android.mail`, logged in once manually). Mail Hub opens the app, checks login state via `uiautomator`, refreshes the inbox, and can send short random keepalive emails via `SENDTO`/`mailto:` intents.
 
 ### OK.de Mail (12-Month Inactivity Guard)
+
 1. Enable IMAP/POP3 access in OK.de webmail settings.
 2. Add **Mail Hub** -> **OK.de Mail**. Defaults check IMAP every **60 days** and optionally send a short keepalive email every **90 days** (well under OK.de's 12-month inactivity termination rule).
 
 ### Exchange Online (Microsoft Developer Tenant)
+
 1. Register an app in Microsoft Entra ID with delegated permissions `offline_access`, `Mail.ReadWrite`, `Mail.Send`, `User.Read`.
 2. Add the Client ID/Secret in Home Assistant **Application Credentials** for `mail_hub`.
 3. Add **Mail Hub** -> **Exchange Online / Microsoft 365 (Graph OAuth2)**.
