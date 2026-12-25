@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Choose mail provider",
-        "description": "Add a Gmail, Yahoo, GMX, OK.de, Exchange Online, or custom IMAP account to Mail Hub.",
+        "description": "{start_banner}\n\nAdd a Gmail, Yahoo, GMX, OK.de, Exchange Online, or custom IMAP account to Mail Hub.",
         "data": {
           "provider": "Mail provider"
         }
@@ -47,17 +47,42 @@
           "keepalive_package_name": "GMX Android package name",
           "keepalive_adb_key_path": "ADB RSA key path (optional)"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Optional Community Support",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}\n\n{sentinel_status_hint}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing",
+          "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
+          "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        }
       }
     },
     "error": {
       "cannot_connect": "Could not connect to the mail server.",
       "invalid_auth": "Invalid email address or password (check App Password / IMAP access).",
       "invalid_email": "Please enter a valid email address.",
-      "unknown": "Unexpected error occurred."
+      "unknown": "Unexpected error occurred.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
       "already_configured": "This mail account is already configured.",
-      "missing_credentials": "Please configure OAuth2 Application Credentials first."
+      "missing_credentials": "Please configure OAuth2 Application Credentials first.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {
@@ -80,6 +105,15 @@
           "mcp_enabled": "Enable Mail Hub MCP Server (/api/mail_hub/mcp)",
           "mcp_api_token": "MCP API Token (auto-generated if empty)",
           "mcp_read_only": "MCP Read-Only Mode"
+        },
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optional override)"
+            }
+          }
         }
       }
     },
@@ -121,6 +155,17 @@
     "app_not_installed": {
       "title": "GMX Mail app missing for {account}",
       "description": "The GMX Mail package could not be found on {target}. Please install the official GMX Mail app."
+    },
+    "restart_required": {
+      "title": "Restart required to finish updating {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Restart Home Assistant",
+            "description": "{domain} was updated to {version}. Confirm to restart Home Assistant now and load the new version."
+          }
+        }
+      }
     }
   }
 }
