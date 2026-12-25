@@ -136,10 +136,8 @@ def detect_login_required(xml_text: str) -> bool:
         ):
             has_password_field = True
 
-        if any(marker in res_id for marker in _LOGIN_ID_MARKERS):
-            has_login_marker = True
-        elif any(
-            marker == text or marker == desc or marker in text or marker in desc
+        if any(marker in res_id for marker in _LOGIN_ID_MARKERS) or any(
+            marker in (text, desc) or marker in text or marker in desc
             for marker in _LOGIN_TEXT_MARKERS
         ):
             has_login_marker = True
@@ -173,7 +171,9 @@ def find_send_button(xml_text: str) -> tuple[int, int] | None:
             continue
 
         id_tail = res_id.rsplit("/", 1)[-1] if "/" in res_id else res_id
-        matches_id = any(marker == id_tail or marker in id_tail for marker in _SEND_ID_MARKERS)
+        matches_id = any(
+            marker == id_tail or marker in id_tail for marker in _SEND_ID_MARKERS
+        )
         matches_label = text in _SEND_EXACT_LABELS or desc in _SEND_EXACT_LABELS
         if not (matches_id or matches_label):
             continue

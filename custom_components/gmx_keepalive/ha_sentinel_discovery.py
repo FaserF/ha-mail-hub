@@ -30,9 +30,12 @@ def is_ha_sentinel_installed(hass: Any) -> bool:
             if SENTINEL_DOMAIN in components:
                 return True
         ce_mgr = getattr(hass, "config_entries", None)
-        if ce_mgr is not None and hasattr(ce_mgr, "async_entries"):
-            if ce_mgr.async_entries(SENTINEL_DOMAIN):
-                return True
+        if (
+            ce_mgr is not None
+            and hasattr(ce_mgr, "async_entries")
+            and ce_mgr.async_entries(SENTINEL_DOMAIN)
+        ):
+            return True
         if cfg is not None and hasattr(cfg, "path"):
             manifest = (
                 Path(cfg.path("custom_components")) / SENTINEL_DOMAIN / "manifest.json"
@@ -76,7 +79,7 @@ async def async_register_with_ha_sentinel(
 
     try:
         await async_get_integration(hass, SENTINEL_DOMAIN)
-    except Exception:  # noqa: BLE001 — IntegrationNotFound is not a LookupError
+    except Exception:
         return
 
     opts = getattr(entry, "options", None) or {}

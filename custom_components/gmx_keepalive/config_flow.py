@@ -78,9 +78,9 @@ def _build_user_schema(defaults: Mapping[str, Any] | None = None) -> vol.Schema:
                 CONF_ACCOUNT_LABEL,
                 default=d.get(CONF_ACCOUNT_LABEL, DEFAULT_ACCOUNT_LABEL),
             ): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT)),
-            vol.Required(
-                CONF_ADB_HOST, default=d.get(CONF_ADB_HOST, "")
-            ): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT)),
+            vol.Required(CONF_ADB_HOST, default=d.get(CONF_ADB_HOST, "")): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.TEXT)
+            ),
             vol.Required(
                 CONF_ADB_PORT, default=d.get(CONF_ADB_PORT, DEFAULT_ADB_PORT)
             ): NumberSelector(
@@ -249,7 +249,9 @@ class GmxKeepaliveConfigFlow(ConfigFlow, domain=DOMAIN):
         except GmxAdbConnectionError:
             errors["base"] = "cannot_connect"
         except Exception:
-            _LOGGER.exception("Unexpected error validating GMX Keepalive ADB connection")
+            _LOGGER.exception(
+                "Unexpected error validating GMX Keepalive ADB connection"
+            )
             errors["base"] = "unknown"
         return errors
 

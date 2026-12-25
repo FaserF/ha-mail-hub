@@ -30,9 +30,7 @@ from .ha_sentinel_discovery import async_register_with_ha_sentinel
 
 type GmxKeepaliveConfigEntry = ConfigEntry[GmxKeepaliveCoordinator]
 
-_SERVICE_RUN_ACTIVITY_SCHEMA = vol.Schema(
-    {vol.Optional(ATTR_ENTRY_ID): cv.string}
-)
+_SERVICE_RUN_ACTIVITY_SCHEMA = vol.Schema({vol.Optional(ATTR_ENTRY_ID): cv.string})
 
 _SERVICE_SEND_MAIL_SCHEMA = vol.Schema(
     {
