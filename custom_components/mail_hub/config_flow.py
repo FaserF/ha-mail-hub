@@ -132,11 +132,11 @@ class MailHubConfigFlow(
 
     def _normalize_imap(self, user_input: dict[str, Any]) -> dict[str, Any]:
         spec = get_provider_spec(self._selected_provider)
+        raw_label = str(user_input.get(CONF_ACCOUNT_LABEL) or spec.label).strip()
+        clean_label = spec.label if "@" in raw_label else raw_label
         data: dict[str, Any] = {
             CONF_PROVIDER: spec.provider_id,
-            CONF_ACCOUNT_LABEL: str(
-                user_input.get(CONF_ACCOUNT_LABEL) or spec.label
-            ).strip(),
+            CONF_ACCOUNT_LABEL: clean_label,
             CONF_USERNAME: str(user_input.get(CONF_USERNAME) or "").strip(),
             CONF_PASSWORD: str(user_input.get(CONF_PASSWORD) or ""),
             CONF_IMAP_HOST: str(

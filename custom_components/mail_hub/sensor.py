@@ -59,6 +59,7 @@ class MailUnreadCountSensor(_BaseMailSensor):
     _attr_translation_key = "unread_count"
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_icon = "mdi:email-badge"
+    _unrecorded_attributes = frozenset({"latest_subject", "latest_sender"})
 
     def __init__(self, coordinator: MailAccountCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)

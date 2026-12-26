@@ -33,6 +33,7 @@ from .coordinator import MailAccountCoordinator
 from .ha_sentinel_discovery import async_register_with_ha_sentinel
 from .hub import get_hub
 from .mcp_server import async_setup_mcp_server
+from .pii_migration import async_sanitize_entry_and_registry
 from .providers.base import build_provider, get_provider_spec
 from .standalone_pwa import async_register_http_views
 from .ws_api import async_register_ws_commands
@@ -230,6 +231,7 @@ async def _async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
 async def async_setup_entry(hass: HomeAssistant, entry: MailHubConfigEntry) -> bool:
     """Set up one Mail Hub account entry."""
     spec = get_provider_spec(entry.data.get(CONF_PROVIDER))
+    await async_sanitize_entry_and_registry(hass, entry, spec.label)
     oauth_session = None
     if spec.auth_mode == "oauth2":
         impl = await config_entry_oauth2_flow.async_get_config_entry_implementation(
