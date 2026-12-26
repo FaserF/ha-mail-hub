@@ -121,6 +121,17 @@
     "app_not_installed": {
       "title": "GMX Mail App fehlt für {account}",
       "description": "Das GMX-Mail-Paket wurde auf {target} nicht gefunden. Bitte installiere die offizielle GMX Mail App."
+    },
+    "restart_required": {
+      "title": "Neustart erforderlich für Update von {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant neu starten",
+            "description": "{domain} wurde auf {version} aktualisiert. Bestätige, um Home Assistant jetzt neu zu starten."
+          }
+        }
+      }
     }
   }
 }

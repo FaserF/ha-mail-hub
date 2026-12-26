@@ -131,6 +131,6 @@ PANEL_JS_URL = "/api/mail_hub/static/panel/mail-hub-panel.js"
 PWA_URL_PREFIX = "/mail-hub-pwa"
 
 # Platforms & Repair issues
-PLATFORMS = ("sensor", "binary_sensor", "button")
+PLATFORMS = ("sensor", "binary_sensor", "button", "update")
 ISSUE_AUTH_PREFIX = "auth_required"
 ISSUE_APP_MISSING_PREFIX = "app_not_installed"
