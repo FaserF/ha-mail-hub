@@ -265,7 +265,7 @@ class UpdateChecker:
                     await asyncio.sleep(random.uniform(0.5, 2.0))
                     continue
                 return resp
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 _LOGGER.debug(
                     "HTTP error fetching %s (attempt %d): %s", url, attempt, exc
                 )
@@ -323,11 +323,7 @@ class UpdateChecker:
         age = (now - entry.fetched_at) if entry.fetched_at > 0 else float("inf")
 
         blocked = False
-        if entry.next_allowed_at > now:
-            blocked = True
-        elif force and entry.releases and age < self._manual_cooldown:
-            blocked = True
-        elif not force and entry.releases and age < self._ttl:
+        if entry.next_allowed_at > now or (force and entry.releases and age < self._manual_cooldown) or (not force and entry.releases and age < self._ttl):
             blocked = True
 
         if blocked:

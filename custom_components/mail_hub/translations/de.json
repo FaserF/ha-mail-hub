@@ -6,6 +6,9 @@
         "description": "Füge ein Gmail-, Yahoo-, GMX-, OK.de-, Exchange-Online- oder eigenes IMAP-Konto zum Mail Hub hinzu.",
         "data": {
           "provider": "E-Mail-Anbieter"
+        },
+        "data_description": {
+          "provider": "Wähle deinen E-Mail-Anbieter oder benutzerdefiniertes IMAP/SMTP."
         }
       },
       "imap": {
@@ -26,6 +29,22 @@
           "keepalive_adb_port": "ADB-Port",
           "keepalive_package_name": "GMX Android-Paketname",
           "keepalive_adb_key_path": "ADB-RSA-Schlüsselpfad (optional)"
+        },
+        "data_description": {
+          "account_label": "Anzeigename für dieses E-Mail-Konto.",
+          "username": "Vollständige E-Mail-Adresse oder IMAP-Benutzername.",
+          "password": "Konto- oder Gerätepasswort (sicher gespeichert).",
+          "imap_host": "Hostname des IMAP-Mailservers.",
+          "imap_port": "TCP-Port des IMAP-Servers (Standard: 993 für SSL).",
+          "smtp_host": "Optionaler SMTP-Server-Hostname zum Versenden von E-Mails.",
+          "smtp_port": "TCP-Port des SMTP-Servers (Standard: 587 oder 465).",
+          "folder": "Zu überwachender IMAP-Ordner (Standard: INBOX).",
+          "scan_interval_minutes": "Abfrageintervall in Minuten zwischen Postfach-Aktualisierungen.",
+          "keepalive_enabled": "Regelmäßige Postfach-Aktivität aktivieren, um Ablauf des Kontos zu verhindern.",
+          "keepalive_adb_host": "Optionaler Android-ADB-Host für GMX-App-Keepalive-Pings.",
+          "keepalive_adb_port": "TCP-Port für die Android-ADB-Verbindung (Standard: 5555).",
+          "keepalive_package_name": "Android-Paketname der GMX-Mail-App.",
+          "keepalive_adb_key_path": "Optionaler Pfad zur privaten ADB-RSA-Schlüsseldatei."
         }
       },
       "reconfigure": {
@@ -46,6 +65,22 @@
           "keepalive_adb_port": "ADB-Port",
           "keepalive_package_name": "GMX Android-Paketname",
           "keepalive_adb_key_path": "ADB-RSA-Schlüsselpfad (optional)"
+        },
+        "data_description": {
+          "account_label": "Anzeigename für dieses E-Mail-Konto.",
+          "username": "Vollständige E-Mail-Adresse oder IMAP-Benutzername.",
+          "password": "Konto- oder Gerätepasswort (sicher gespeichert).",
+          "imap_host": "Hostname des IMAP-Mailservers.",
+          "imap_port": "TCP-Port des IMAP-Servers (Standard: 993 für SSL).",
+          "smtp_host": "Optionaler SMTP-Server-Hostname zum Versenden von E-Mails.",
+          "smtp_port": "TCP-Port des SMTP-Servers (Standard: 587 oder 465).",
+          "folder": "Zu überwachender IMAP-Ordner (Standard: INBOX).",
+          "scan_interval_minutes": "Abfrageintervall in Minuten zwischen Postfach-Aktualisierungen.",
+          "keepalive_enabled": "Regelmäßige Postfach-Aktivität aktivieren, um Ablauf des Kontos zu verhindern.",
+          "keepalive_adb_host": "Optionaler Android-ADB-Host für GMX-App-Keepalive-Pings.",
+          "keepalive_adb_port": "TCP-Port für die Android-ADB-Verbindung (Standard: 5555).",
+          "keepalive_package_name": "Android-Paketname der GMX-Mail-App.",
+          "keepalive_adb_key_path": "Optionaler Pfad zur privaten ADB-RSA-Schlüsseldatei."
         }
       }
     },
@@ -80,6 +115,23 @@
           "mcp_enabled": "Mail Hub MCP-Server aktivieren (/api/mail_hub/mcp)",
           "mcp_api_token": "MCP-API-Token (wird leer automatisch erzeugt)",
           "mcp_read_only": "MCP-Schreibschutz (Read-Only)"
+        },
+        "data_description": {
+          "scan_interval_minutes": "Abfrageintervall in Minuten zwischen Postfach-Aktualisierungen.",
+          "max_unread": "Maximale Anzahl ungelesener Nachrichten im Zwischenspeicher.",
+          "folder": "Zu überwachender IMAP-Ordner (Standard: INBOX).",
+          "night_pause": "IMAP-Abfrage nachts zwischen 23:00 und 06:00 Uhr pausieren.",
+          "keepalive_enabled": "Regelmäßige Postfach-Aktivität aktivieren, um Ablauf des Kontos zu verhindern.",
+          "keepalive_interval_days": "Tage zwischen Keepalive-Prüfungen.",
+          "keepalive_monthly_target_days": "Zielanzahl aktiver Tage pro Monat (0 deaktiviert das Ziel).",
+          "keepalive_mail_enabled": "Regelmäßig automatisch Keepalive-E-Mails senden.",
+          "keepalive_target_email": "Ziel-E-Mail-Adresse für Keepalive-Nachrichten.",
+          "keepalive_mail_interval_days": "Tage zwischen ausgehenden Keepalive-E-Mails.",
+          "keepalive_subject_prefix": "Präfix für generierte Keepalive-E-Mail-Betreffs.",
+          "keepalive_body_template": "Eigene Nachrichtenvorlage mit {date}, {time} und {token}.",
+          "mcp_enabled": "Den Mail-Hub-MCP-Server-Endpunkt aktivieren.",
+          "mcp_api_token": "Bearer-Token für den Mail-Hub-MCP-Server; wird leer automatisch erzeugt.",
+          "mcp_read_only": "Mail-Hub-MCP-Tools auf reine Lesezugriffe beschränken."
         }
       }
     },

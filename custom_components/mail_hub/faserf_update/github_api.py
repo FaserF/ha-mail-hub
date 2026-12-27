@@ -129,7 +129,7 @@ class GitHubApiClient:
         if self._sentinel_proxy is not None:
             try:
                 proxy_resp = await self._sentinel_proxy(path, headers)
-            except Exception as exc:  # noqa: BLE001 — gracefully fall back to anonymous
+            except Exception as exc:
                 _LOGGER.debug("HA Sentinel proxy failed for %s: %s", path, exc)
                 proxy_resp = None
             if proxy_resp is not None and not _should_fallback_from_sentinel(
