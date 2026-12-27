@@ -14,6 +14,8 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 SENTINEL_DOMAIN = "ha_sentinel"
 SENTINEL_REPO_URL = "https://github.com/FaserF/ha-sentinel"
+SENTINEL_DOCS_URL = "https://faserf.github.io/ha-sentinel/"
+HA_STORE_URL = "https://faserf.github.io/hassio-addons/store/"
 CONF_SENTINEL_ISSUES_OPT_IN = "sentinel_issues_opt_in"
 CONF_SENTINEL_ANALYTICS_OPT_IN = "sentinel_analytics_opt_in"
 _NOTIFIED_KEY = "_ha_sentinel_notified_domains"
@@ -30,12 +32,9 @@ def is_ha_sentinel_installed(hass: Any) -> bool:
             if SENTINEL_DOMAIN in components:
                 return True
         ce_mgr = getattr(hass, "config_entries", None)
-        if (
-            ce_mgr is not None
-            and hasattr(ce_mgr, "async_entries")
-            and ce_mgr.async_entries(SENTINEL_DOMAIN)
-        ):
-            return True
+        if ce_mgr is not None and hasattr(ce_mgr, "async_entries"):
+            if ce_mgr.async_entries(SENTINEL_DOMAIN):
+                return True
         if cfg is not None and hasattr(cfg, "path"):
             manifest = (
                 Path(cfg.path("custom_components")) / SENTINEL_DOMAIN / "manifest.json"
@@ -79,7 +78,7 @@ async def async_register_with_ha_sentinel(
 
     try:
         await async_get_integration(hass, SENTINEL_DOMAIN)
-    except Exception:
+    except Exception:  # noqa: BLE001 — IntegrationNotFound is not a LookupError
         return
 
     opts = getattr(entry, "options", None) or {}
@@ -118,7 +117,9 @@ __all__ = [
     "CONF_SENTINEL_ANALYTICS_OPT_IN",
     "CONF_SENTINEL_ISSUES_OPT_IN",
     "SENTINEL_DOMAIN",
+    "SENTINEL_DOCS_URL",
     "SENTINEL_REPO_URL",
+    "HA_STORE_URL",
     "async_register_with_ha_sentinel",
     "default_anonymous_counters",
     "is_ha_sentinel_installed",
