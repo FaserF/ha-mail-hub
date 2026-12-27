@@ -1,0 +1,28 @@
+{
+  "services": {
+    "list_unread": {
+      "service": "mdi:email-unread-outline"
+    },
+    "get_message": {
+      "service": "mdi:email-open-outline"
+    },
+    "mark_read": {
+      "service": "mdi:email-check-outline"
+    },
+    "delete_message": {
+      "service": "mdi:email-remove-outline"
+    },
+    "search_messages": {
+      "service": "mdi:email-search-outline"
+    },
+    "sync_now": {
+      "service": "mdi:email-sync-outline"
+    },
+    "run_keepalive": {
+      "service": "mdi:heart-pulse"
+    },
+    "send_mail": {
+      "service": "mdi:email-send-outline"
+    }
+  }
+}
