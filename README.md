@@ -32,8 +32,6 @@ Unified unread inbox PWA, multi-provider mail hub (Gmail, Yahoo, GMX, OK.de, Exc
 <!-- readme:docs-end -->
 
 <!-- readme:custom-start -->
-<!-- ha-marketplace:exclude-end -->
-
 Unified **Mail Hub**, **Unread Inbox PWA**, **Mailbox Keepalive** (GMX Android App via ADB + OK.de IMAP/SMTP), **Invoice/Order Search Service**, and opt-in **Native Streamable HTTP MCP Server** (`/api/mail_hub/mcp`) for Home Assistant (`2026.12.0+`).
 
 ## 📧 Supported Providers
