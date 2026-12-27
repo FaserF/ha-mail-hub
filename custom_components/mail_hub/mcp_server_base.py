@@ -9,7 +9,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from .mcp_core import McpServerCore, extract_token, verify_token
+try:
+    from faserf_update_core.mcp_core import McpServerCore, extract_token, verify_token
+except ImportError:
+    from .mcp_core import McpServerCore, extract_token, verify_token
 
 _LOGGER = logging.getLogger(__name__)
 
