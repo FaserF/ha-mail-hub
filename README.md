@@ -8,7 +8,7 @@
 
 Unified **Mail Hub**, **Unread Inbox PWA**, **Mailbox Keepalive** (GMX Android App via ADB + OK.de IMAP/SMTP), **Invoice/Order Search Service**, and opt-in **Native Streamable HTTP MCP Server** (`/api/mail_hub/mcp`) for Home Assistant (`2026.12.0+`).
 
-## Supported Providers
+## 📧 Supported Providers
 
 | Provider ID | Auth Mode | Defaults | Keepalive |
 | :--- | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ Unified **Mail Hub**, **Unread Inbox PWA**, **Mailbox Keepalive** (GMX Android A
 | `exchange_graph` | Microsoft OAuth2 (`application_credentials`) | Graph API v1.0 (`Mail.ReadWrite`) | Optional |
 | `custom_imap` | IMAP / SMTP | User-configured | Optional |
 
-## Setup Guides
+## ⚙️ Setup Guides
 
 ### Gmail (App Password)
 
@@ -56,12 +56,12 @@ Unified **Mail Hub**, **Unread Inbox PWA**, **Mailbox Keepalive** (GMX Android A
 2. Add the Client ID/Secret in Home Assistant **Application Credentials** for `mail_hub`.
 3. Add **Mail Hub** -> **Exchange Online / Microsoft 365 (Graph OAuth2)**.
 
-## Web-UI & Standalone PWA
+## 🌐 Web-UI & Standalone PWA
 
 - **HA Sidebar Panel:** `/mail-hub` — unified unread inbox across all accounts with account pills, unread badges, keepalive day counters, search, preset chips (`Invoices`, `Orders`, `Receipts`, `Subscriptions`), sandboxed HTML/text reader (`bleach`-sanitized + `<iframe sandbox="">`), Mark Read, Delete, and Sync.
 - **Standalone PWA:** `/mail-hub-pwa/` — installable manifest & service worker.
 
-## Native MCP Server (`/api/mail_hub/mcp`)
+## 🤖 Native MCP Server (`/api/mail_hub/mcp`)
 
 Enable `mcp_enabled` in any Mail Hub account's Options Flow (token auto-generated if empty; optional `mcp_read_only` mode). Exposed MCP tools:
 
@@ -75,7 +75,7 @@ Enable `mcp_enabled` in any Mail Hub account's Options Flow (token auto-generate
 - `mail_hub_run_keepalive` *(write)*
 - `mail_hub_send_mail` *(write)*
 
-## Services (Automations & `ha-finance-hub`)
+## 🛠️ Services (Automations & `ha-finance-hub`)
 
 - `mail_hub.list_unread` (`SupportsResponse.ONLY`)
 - `mail_hub.get_message` (`SupportsResponse.ONLY`)
@@ -97,7 +97,7 @@ data:
 response_variable: found_invoices
 ```
 
-## Development
+## 🧪 Development
 
 ```bash
 ruff check custom_components tests
