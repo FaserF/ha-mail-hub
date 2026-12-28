@@ -304,7 +304,7 @@ class McpServerCore:
                 req_id,
                 {"content": [{"type": "text", "text": text}], "isError": False},
             )
-        except Exception as err:
+        except Exception as err:  # noqa: BLE001
             _LOGGER.warning("MCP tool '%s' failed: %s", name, redact_secrets(str(err)))
             return _jsonrpc_result(
                 req_id,
