@@ -1,0 +1,36 @@
+# Pull Request Labeler configuration (canonical 5-axis taxonomy synced by FaserF/repo-template)
+enhancement:
+  - head-branch: ['^feat/', '^feature/']
+
+bug:
+  - head-branch: ['^fix/', '^bugfix/', '^hotfix/']
+
+security:
+  - head-branch: ['^sec/', '^security/']
+
+dependencies:
+  - head-branch: ['^renovate/', '^deps/', '^dependabot/']
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md', 'docs/**', 'pages-template/**']
+
+area:frontend:
+  - changed-files:
+      - any-glob-to-any-file: ['**/frontend/**', 'web/**', 'frontend-template/**', '**/*.css', '**/*.tsx']
+
+area:backend:
+  - changed-files:
+      - any-glob-to-any-file: ['server/**/*.py', 'packages/**/*.py', 'go/**', '*.go']
+
+area:android:
+  - changed-files:
+      - any-glob-to-any-file: ['app/**', 'core/**', 'feature/**', 'android-packages/**', '**/*.kt']
+
+area:ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'scripts/**']
+
+area:ha:
+  - changed-files:
+      - any-glob-to-any-file: ['custom_components/**', '**/config.yaml']

@@ -1,9 +1,6 @@
+faserf-update-core @ https://github.com/FaserF/repo-template/releases/download/v12.5.3/faserf_update_core-12.5.3-py3-none-any.whl
+faserf-ha-templates[test] @ https://github.com/FaserF/repo-template/releases/download/v12.5.3/faserf_ha_templates-12.5.3-py3-none-any.whl
 adb-shell>=0.4.4
 aiohttp>=3.9
 bleach>=6.1.0
-pytest>=8.0
-pytest-asyncio>=0.24
-pytest-cov>=5.0
-pytest-homeassistant-custom-component>=0.13.200
-ruff>=0.9
 voluptuous>=0.15

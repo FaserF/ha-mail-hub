@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "E-Mail-Anbieter wählen",
-        "description": "Füge ein Gmail-, Yahoo-, GMX-, OK.de-, Exchange-Online- oder eigenes IMAP-Konto zum Mail Hub hinzu.",
+        "description": "{start_banner}\n\nFüge ein Gmail-, Yahoo-, GMX-, OK.de-, Exchange-Online- oder eigenes IMAP-Konto zum Mail Hub hinzu.",
         "data": {
           "provider": "E-Mail-Anbieter"
         },
@@ -82,17 +82,42 @@
           "keepalive_package_name": "Android-Paketname der GMX-Mail-App.",
           "keepalive_adb_key_path": "Optionaler Pfad zur privaten ADB-RSA-Schlüsseldatei."
         }
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Optionale Community-Hilfe",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Externe APIs / Datenquellen:** {external_apis}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}\n\n{sentinel_status_hint}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
+          "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
+          "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zum Mailserver fehlgeschlagen.",
       "invalid_auth": "Ungültige E-Mail-Adresse oder Passwort (App-Passwort / IMAP-Freigabe prüfen).",
       "invalid_email": "Bitte gib eine gültige E-Mail-Adresse ein.",
-      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "timeout": "Zeitüberschreitung bei der Verbindung. Bitte erneut versuchen.",
+      "invalid_url": "Ungültiges URL-Format.",
+      "no_results": "Keine passenden Ergebnisse gefunden. Bitte Suche anpassen."
     },
     "abort": {
       "already_configured": "Dieses E-Mail-Konto ist bereits konfiguriert.",
-      "missing_credentials": "Bitte richte zuerst die OAuth2 Application Credentials ein."
+      "missing_credentials": "Bitte richte zuerst die OAuth2 Application Credentials ein.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich.",
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
+      "single_instance_allowed": "Es wird nur eine Instanz unterstützt.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft...",
+      "discovering": "Suche nach lokalen Diensten und Geräten...",
+      "searching": "Suche verfügbare Einträge...",
+      "validating": "Zugangsdaten werden geprüft und Metadaten geladen...",
+      "authenticating": "Authentifizierung läuft...",
+      "loading": "Optionen und Dienstfunktionen werden geladen..."
     }
   },
   "options": {
@@ -132,6 +157,15 @@
           "mcp_enabled": "Den Mail-Hub-MCP-Server-Endpunkt aktivieren.",
           "mcp_api_token": "Bearer-Token für den Mail-Hub-MCP-Server; wird leer automatisch erzeugt.",
           "mcp_read_only": "Mail-Hub-MCP-Tools auf reine Lesezugriffe beschränken."
+        },
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optionales Override)"
+            }
+          }
         }
       }
     },
@@ -184,6 +218,10 @@
           }
         }
       }
+    },
+    "addon_stopped": {
+      "title": "Zugehöriges Add-on {addon_name} ist {state}",
+      "description": "Das zugehörige Home-Assistant-Add-on **{addon_name}** (`{addon_slug}`) ist aktuell **{state}**. Die Integration bleibt sauber eingerichtet und läuft automatisch weiter, sobald das Add-on unter **Einstellungen → Add-ons** gestartet wird."
     }
   }
 }
