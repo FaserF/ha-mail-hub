@@ -97,7 +97,7 @@ permissions:
 
 jobs:
   release:
-    uses: FaserF/repo-template/.github/workflows/reusable-release.yml@v12.4.0
+    uses: FaserF/repo-template/.github/workflows/reusable-release.yml@ac5db8625ff65ef6c322c64689082c7b5b27d081 # v12.4.0
     with:
       tag_name: ${{ github.event_name == 'push' && github.ref_name || '' }}
       channel: ${{ github.event_name == 'workflow_dispatch' && inputs.channel || 'stable' }}
